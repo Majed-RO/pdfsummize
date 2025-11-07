@@ -1,7 +1,6 @@
 'use client';
 
 import { ArrowUp } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { MotionBtn } from './motion-wrapper';
 

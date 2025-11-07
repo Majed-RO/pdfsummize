@@ -83,3 +83,42 @@ export const DEMO_SUMMARY = `
 # Bottom Line
 • 🌟 This document is your essential tool for a successful and organized 5th-grade academic journey!
 `;
+
+export const DEMO_SUMMARY2 = `
+# ⚛️💻 Your Next.js Full-Stack Master Guide: Course Unpacked!
+🥇 A comprehensive guide to every module, topic, and project in your Next.js and full-stack development curriculum! 
+🚀 This document is your ultimate roadmap to becoming a skilled Next.js developer, making complex framework features easy to master.
+
+# Document Details
+• 📄 Type: Course Curriculum / Learning Path
+• 👥 For: Aspiring and Intermediate Developers focusing on the Next.js Framework (App Router).
+
+# Key Highlights
+• 📚 Covers core concepts: App Router, Server Components, Client Components, and Data Fetching.
+• 🧩 Detailed breakdown by Module, specific Topic, and corresponding Project exercises.
+• ✅ Clearly distinguishes between Theoretical lessons and hands-on Practical lab sessions/projects.
+• 🗓️ Organized into sequential learning modules, providing a structured progression from beginner to advanced.
+
+# Why It Matters
+• 💡 This document provides a clear roadmap for the entire course, allowing students to understand the full scope of learning, from fundamental routing to advanced caching and database integration. It helps in planning study schedules, tracking skill development effectively, and ensures a solid understanding of modern, performance-driven full-stack development using the Next.js framework.
+
+# Main Points
+• 📖 Comprehensive curriculum details for Next.js 14+ (App Router).
+• 🔬 Each module is meticulously broken down into core concepts and their practical applications.
+• 🔢 Includes specific references to Code Examples and Repository branches for quick access.
+• ⚖️ The course clearly separates dedicated theory lessons and hands-on full-stack project components (e.g., integrating with PostgreSQL/Vercel Postgres).
+Pro Tips
+• 🗓️ Use this guide to plan your learning and prioritize time for the hands-on projects.
+• 🎯 Focus on understanding the difference between Server and Client Components—this is key.
+• 🧭 Refer to the provided project files as you move through each module for active learning.
+• 📈 Track your progress and try to implement a new feature (like Server Actions) in a separate project for mastery.
+
+# Key Terms to Know
+• 📦 Module: A major section or chapter covering a group of related Next.js topics.
+• 📝 App Router: The new routing paradigm in Next.js, emphasizing layout and server components.
+• 💪 Server Component: React component rendered exclusively on the server, ideal for data fetching and performance.
+• ✨ Server Action: An experimental feature for mutating data on the server via client-side events.
+
+# Bottom Line
+• 🌟 This document is your essential tool for a successful and organized journey to mastering Next.js and building modern, high-performance web applications!
+`

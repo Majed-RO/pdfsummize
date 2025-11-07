@@ -1,4 +1,4 @@
-import { DEMO_SUMMARY, SITE_NAME } from '@/lib/constants';
+import { DEMO_SUMMARY, DEMO_SUMMARY2, SITE_NAME } from '@/lib/constants';
 import { Pizza } from 'lucide-react';
 import React from 'react';
 import SummaryViewer from '../summaries/summary-viewer/summary-viewer';
@@ -65,7 +65,7 @@ const DemoSection = () => {
 						}}
 					>
 						<SummaryViewer
-							summary={DEMO_SUMMARY}
+							summary={DEMO_SUMMARY2}
 						/>
 					</MotionDiv>
 				</div>
