@@ -6,14 +6,18 @@ import SummaryViewer from '@/components/summaries/summary-viewer/summary-viewer'
 import { itemVariants } from '@/lib/motions';
 import { getSummaryById } from '@/lib/summaries';
 import { FileText } from 'lucide-react';
-import { notFound } from 'next/navigation';
+import { auth } from '@clerk/nextjs/server';
+import { notFound, redirect } from 'next/navigation';
 
 export default async function SummaryPage(props: {
 	params: Promise<{ id: string }>;
 }) {
 	const params = await props.params;
 	const id = params.id;
-	const summary = await getSummaryById(id);
+	const { userId } = await auth();
+	if (!userId) redirect('/sign-in');
+
+	const summary = await getSummaryById(id, userId);
 
 	if (!summary) {
 		notFound();
@@ -28,7 +32,7 @@ export default async function SummaryPage(props: {
 		original_file_url
 	} = summary;
 
-	const read_time = Math.ceil(word_count || 0 / 200);
+	const read_time = Math.ceil((word_count || 0) / 200);
 
 	return (
 		<div className="relative isolate min-h-screen bg-linear-to-b from-rose-50/40 to-white">

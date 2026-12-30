@@ -7,9 +7,7 @@ export async function getSummaries(userId: string) {
 	return summaries;
 }
 
-export async function getSummaryById(id: string) {
-	// Add a 2-second delay to simulate a slow API call
-	await new Promise(resolve => setTimeout(resolve, 4000));
+export async function getSummaryById(id: string, userId: string) {
 	try {
 		const sql = await getDbConnection();
 		const [summary] = await sql`SELECT 
@@ -24,7 +22,7 @@ export async function getSummaryById(id: string) {
       file_name,
       LENGTH(summary_text) - LENGTH(REPLACE
         (summary_text, ' ', '')) + 1 as word_count FROM pdf_summaries
-      where id=${id}`;
+      where id=${id} AND user_id=${userId}`;
 
 		return summary;
 	} catch (err) {

@@ -4,8 +4,9 @@ import getDbConnection from '@/lib/db';
 import { generateSummaryFromGemini } from '@/lib/geminiai';
 import { fetchAndExtractPdfText } from '@/lib/langchain';
 import { generateSummaryFromOpenAI } from '@/lib/openai';
+import { hasReachedUploadLimit } from '@/lib/user';
 import { formatFileNameToTitle, isAppError } from '@/lib/utils';
-import { auth } from '@clerk/nextjs/server';
+import { auth, currentUser } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 
 interface PDFSummaryTypes {
@@ -28,8 +29,51 @@ interface PDFSummaryTypes {
 // 		};
 // 	} | null
 // ) {
+// Server actions can be called directly, without opening the upload page, so
+// each one checks the user and the plan itself. Returns null when allowed.
+async function uploadDenied() {
+	const user = await currentUser();
+	if (!user) {
+		return {
+			success: false,
+			message: 'Please sign in first.',
+			data: null
+		};
+	}
+
+	const { hasReachedLimit } = await hasReachedUploadLimit(
+		user.id,
+		user.emailAddresses[0]?.emailAddress
+	);
+	if (hasReachedLimit) {
+		return {
+			success: false,
+			message: 'You have reached your upload limit.',
+			data: null
+		};
+	}
+
+	return null;
+}
+
+// Only files stored on UploadThing, never any other address.
+function isUploadedFileUrl(fileUrl: string) {
+	try {
+		const { protocol, hostname } = new URL(fileUrl);
+		return (
+			protocol === 'https:' &&
+			(hostname === 'utfs.io' || hostname.endsWith('.ufs.sh'))
+		);
+	} catch {
+		return false;
+	}
+}
+
 export async function generatePdfText(fileName: string, fileUrl: string) {
-	if (!fileUrl) {
+	const denied = await uploadDenied();
+	if (denied) return denied;
+
+	if (!fileUrl || !isUploadedFileUrl(fileUrl)) {
 		return {
 			success: false,
 			message: 'File upload failed',
@@ -64,6 +108,9 @@ export async function generatePdfText(fileName: string, fileUrl: string) {
 }
 
 export async function generateSummaryByAi(pdfText: string) {
+	const denied = await uploadDenied();
+	if (denied) return denied;
+
 	let summary;
 	try {
 		summary = await generateSummaryFromOpenAI(pdfText);
@@ -98,6 +145,14 @@ export async function generateSummaryByAi(pdfText: string) {
 				);
 			}
 		}
+	}
+
+	if (!summary) {
+		return {
+			success: false,
+			message: 'Failed to generate a summary.',
+			data: null
+		};
 	}
 
 	return {
@@ -169,7 +224,7 @@ export async function storePDFSummaryAction({
 	};
 }
 
-export async function savePDFSummary({
+async function savePDFSummary({
 	userId,
 	fileUrl,
 	summary,

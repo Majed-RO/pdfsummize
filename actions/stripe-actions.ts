@@ -4,6 +4,7 @@ import Stripe from 'stripe';
 import { isDev } from '../lib/helpers';
 import { revalidatePath } from 'next/cache';
 import { currentUser } from '@clerk/nextjs/server';
+import { getCustomerForActiveUser } from '@/lib/user';
 
 
 const stripe = new Stripe(
@@ -45,6 +46,14 @@ export async function createCheckoutSession(customerId: string) {
 export async function createStripePortalSession(customerId:string) {
 	 
   try {
+    // Only the signed-in user's own billing page.
+    const user = await currentUser();
+    const email = user?.emailAddresses[0]?.emailAddress;
+    const own = email ? await getCustomerForActiveUser(email) : null;
+    if (!customerId || own?.customerId !== customerId) {
+      return { error: 'Not allowed' };
+    }
+
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
       return_url: `${process.env.NEXT_PUBLIC_BASE_URL}/dashboard`,
